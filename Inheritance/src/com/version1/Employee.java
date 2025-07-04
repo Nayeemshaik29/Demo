@@ -6,6 +6,10 @@ public class Employee {
 	private String name;
 	private double salary;
 	
+	//thegetdgdbe gb
+	
+	
+	
 	public int getId() {
 		return id;
 	}
