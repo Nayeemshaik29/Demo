@@ -1,5 +1,7 @@
 # Java Inheritance Demo 🧬
 
+<p align="center"><img src="docs/banner.svg" width="100%" alt="Java Inheritance Demo banner"/></p>
+
 > Two small Eclipse projects-in-one comparing **two ways to model employees and managers** in Java: a flat design (v1) and an inheritance-based design (v2).
 
 ![Java](https://img.shields.io/badge/Java-orange?logo=openjdk)
