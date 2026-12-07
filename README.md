@@ -1,35 +1,64 @@
-# Java Inheritance Demo 🧬
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
+    <img src=".github/assets/banner-dark.svg" width="100%" alt="Java Inheritance Demo: a terminal shows the Employee constructor running before the Manager constructor.">
+  </picture>
+</p>
 
-<p align="center"><img src="docs/banner.svg" width="100%" alt="Java Inheritance Demo banner"/></p>
+A tiny Eclipse project that shows inheritance in Java: `Manager extends Employee`, and in what order the constructors run.
 
-> Two small Eclipse projects-in-one comparing **two ways to model employees and managers** in Java: a flat design (v1) and an inheritance-based design (v2).
+![Java](https://img.shields.io/badge/Java-2E2A3B?logo=openjdk&logoColor=FFB86B)
+![Topic](https://img.shields.io/badge/topic-inheritance-2E2A3B?labelColor=2E2A3B&color=7CE0C3)
 
-![Java](https://img.shields.io/badge/Java-orange?logo=openjdk)
-![Topic](https://img.shields.io/badge/topic-OOP%20inheritance-blue)
+## Two versions
+
+| Package | What it shows |
+|---|---|
+| `com.version1` | `Manager` is an empty subclass of `Employee`. It still has `id`, `name` and `salary` with their getters and setters because it inherits them. |
+| `com.version2` | `Employee` and `Manager` both get a constructor that prints a message, so you can see the order objects are built. |
 
 ```mermaid
 classDiagram
-    class Employee
+    class Employee {
+        -int id
+        -String name
+        -double salary
+        +getId()
+        +setId()
+        +getName()
+        +setName()
+        +getSalary()
+        +setSalary()
+    }
     class Manager
-    Employee <|-- Manager : v2 extends
-    class Text
+    Employee <|-- Manager
 ```
 
-| Package | Idea |
-|---|---|
-| `com.version1` | `Employee`, `Manager`, `Posts`, `Text`: classes modelled separately |
-| `com.version2` | `Manager` reuses `Employee` through inheritance |
+Running `com.version2.Text` creates a `Manager`, sets its fields and prints them. The parent constructor runs first:
 
-## 🚀 Run
+```
+Employee Object Created
+Manager Object Created
+111 Nayeem 200000.0
+```
 
-Import `Inheritance/` into Eclipse / IntelliJ, or compile from the command line:
+`com.version1.Text` prints only `111 Nayeem 200000.0`. Version 1 also has an empty `Posts` class.
+
+## Run it
 
 ```bash
-cd Inheritance && javac -d out $(find src -name '*.java')
+git clone https://github.com/Nayeemshaik29/Demo.git
+cd Demo/Inheritance
+javac -d out $(find src -name '*.java')
+java -cp out com.version2.Text
 ```
 
-More OOP material: [object-oriented-programming](https://github.com/Nayeemshaik29/object-oriented-programming)
+You can also import the `Inheritance` folder into Eclipse as an existing project.
 
----
+More OOP practice: [object-oriented-programming](https://github.com/Nayeemshaik29/object-oriented-programming).
 
-<p align="center">Built by <a href="https://github.com/Nayeemshaik29"><b>Shaik Nayeem Basha</b></a> · <a href="https://nayeem-shaik.vercel.app">Portfolio</a></p>
+## Author
+
+**Shaik Nayeem Basha**, Associate Software Engineer.
+[GitHub](https://github.com/Nayeemshaik29) · [LinkedIn](https://www.linkedin.com/in/Nayeemshaik29)
